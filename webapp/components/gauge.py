@@ -25,9 +25,9 @@ def build_risk_gauge(score: int) -> go.Figure:
                 "borderwidth": 1,
                 "bordercolor": "rgba(255,255,255,0.12)",
                 "steps": [
-                    {"range": [0, 400], "color": THEME["primary"]},
+                    {"range": [0, 400], "color": THEME["danger"]},
                     {"range": [400, 700], "color": THEME["warning"]},
-                    {"range": [700, 1000], "color": THEME["danger"]},
+                    {"range": [700, 1000], "color": THEME["primary"]},
                 ],
                 "threshold": {
                     "line": {"color": THEME["text"], "width": 2},

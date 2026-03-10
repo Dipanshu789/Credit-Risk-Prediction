@@ -242,6 +242,10 @@ def engineer_features_woe(raw: dict) -> pd.DataFrame:
     home_ownership = str(raw.get("home_ownership", "Unknown"))
     verification_status = str(raw.get("verification_status", "Unknown"))
 
+    feature_3_value = raw.get("feature_3")
+    if feature_3_value is None:
+        feature_3_value = raw.get("dti", maps.feature_3_median)
+
     data = {
         "grade_WOE": maps.grade.get(grade, maps.defaults["grade"]),
         "sub_grade_WOE": maps.sub_grade.get(sub_grade, maps.defaults["sub_grade"]),
@@ -249,7 +253,7 @@ def engineer_features_woe(raw: dict) -> pd.DataFrame:
         "home_ownership_WOE": maps.home_ownership.get(home_ownership, maps.defaults["home_ownership"]),
         "verification_status_WOE": maps.verification_status.get(verification_status, maps.defaults["verification_status"]),
         "open_acc": float(raw.get("open_acc", 0)),
-        "feature_3": float(raw.get("feature_3", maps.feature_3_median)),
+        "feature_3": float(feature_3_value),
     }
 
     return pd.DataFrame([data])

@@ -8,10 +8,10 @@ from .feature_pipeline import engineer_features, engineer_features_woe
 from .loader import load_model, load_scaler, load_shap_explainer
 
 
-def get_risk_band(prob: float) -> str:
-    if prob < 0.2:
+def get_risk_band(score: int) -> str:
+    if score >= 700:
         return "Low"
-    if prob < 0.5:
+    if score >= 400:
         return "Medium"
     return "High"
 
@@ -51,7 +51,7 @@ def predict_single(input_dict: dict) -> dict:
 
     prob = float(_predict_proba(model, scaled)[0])
     score = score_from_prob(prob)
-    band = get_risk_band(prob)
+    band = get_risk_band(score)
 
     shap_input = scaled if isinstance(scaled, pd.DataFrame) else features
     shap_values = explainer.shap_values(shap_input)
@@ -87,7 +87,7 @@ def predict_batch(df: pd.DataFrame) -> pd.DataFrame:
 
     probs = _predict_proba(model, scaled)
     scores = [score_from_prob(p) for p in probs]
-    bands = [get_risk_band(p) for p in probs]
+    bands = [get_risk_band(score_from_prob(p)) for p in probs]
     recs = [
         "Approve" if b == "Low" else "Review" if b == "Medium" else "Decline" for b in bands
     ]
