@@ -1,0 +1,40 @@
+ui_metrics:
+  auc: 0.912
+  ks: 0.648
+  gini: 0.824
+model_meta:
+  last_trained: "2026-03-09"
+  features: 7
+  threshold: 0.42
+best_model:
+  name: XGBoost
+  roc_auc: !!python/object/apply:numpy._core.multiarray.scalar
+  - &id001 !!python/object/apply:numpy.dtype
+    args:
+    - f8
+    - false
+    - true
+    state: !!python/tuple
+    - 3
+    - <
+    - null
+    - null
+    - null
+    - -1
+    - -1
+    - 0
+  - !!binary |
+    wvUoXI/C3T8=
+  parameters:
+    objective: binary:logistic
+    eval_metric: auc
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+    scale_pos_weight: !!python/object/apply:numpy._core.multiarray.scalar
+    - *id001
+    - !!binary |
+      70mlDHXbD0A=
+    best_iteration: 11
