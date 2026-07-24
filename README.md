@@ -14,10 +14,10 @@ Production-grade Streamlit web application for credit risk scoring using an XGBo
 webapp/
   app.py
   pages/
-    1_🏠_Home.py
-    2_🔍_Single_Assessment.py
-    3_📊_Batch_Assessment.py
-    4_🧠_Model_Insights.py
+    1_Home.py
+    2_Single_Assessment.py
+    3_Batch_Assessment.py
+    4_Model_Insights.py
   components/
     css.py
     charts.py
